@@ -86,32 +86,47 @@ A digital platform that provides:
 
 ### System Architecture
 
-┌─────────────────────────────────────────┐
-│         User Interface Layer            │
-│  (Students, Instructors, Admins)        │
-└────────────────┬────────────────────────┘
-                 │
-                 ▼
-┌─────────────────────────────────────────┐
-│      Django Application Server          │
-│  ┌────────────────────────────────┐     │
-│  │  Authentication & Authorization│     │
-│  ├────────────────────────────────┤     │
-│  │  Lesson Management System      │     │
-│  ├────────────────────────────────┤     │
-│  │  Progress Tracking Engine      │     │
-│  ├────────────────────────────────┤     │
-│  │  Quiz & Assessment Module      │     │
-│  ├────────────────────────────────┤     │
-│  │  Admin Content Management      │     │
-│  └────────────────────────────────┘     │
-└────────────────┬────────────────────────┘
-                 │
-                 ▼
-┌─────────────────────────────────────────┐
-│       PostgreSQL Database               │
-│  (Users, Lessons, Progress, Results)    │
-└─────────────────────────────────────────┘
+The platform follows a modern three-tier architecture pattern:
+
+```mermaid
+graph TB
+    subgraph ui[User Interface Layer]
+        students[Students]
+        instructors[Instructors]
+        admins[Administrators]
+    end
+    
+    subgraph app[Django Application Server]
+        auth[Authentication & Authorization]
+        lms[Lesson Management System]
+        progress[Progress Tracking Engine]
+        quiz[Quiz & Assessment Module]
+        admin[Admin Content Management]
+    end
+    
+    subgraph data[Data Layer]
+        db[(PostgreSQL Database)]
+    end
+    
+    students --> app
+    instructors --> app
+    admins --> app
+    
+    auth --> db
+    lms --> db
+    progress --> db
+    quiz --> db
+    admin --> db
+    
+    style ui fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style app fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style data fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+```
+
+**Architecture Layers:**
+- **Presentation Layer**: Responsive web interface for all user types
+- **Application Layer**: Django-based business logic and request processing  
+- **Data Layer**: PostgreSQL database with optimized queries and indexing
 
 ---
 
