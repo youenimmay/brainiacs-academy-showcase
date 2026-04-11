@@ -90,8 +90,8 @@ A digital platform that provides:
 │         User Interface Layer            │
 │  (Students, Instructors, Admins)        │
 └────────────────┬────────────────────────┘
-│
-▼
+                 │
+                 ▼
 ┌─────────────────────────────────────────┐
 │      Django Application Server          │
 │  ┌────────────────────────────────┐     │
