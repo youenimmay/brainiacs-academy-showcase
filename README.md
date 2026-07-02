@@ -254,7 +254,7 @@ Brainiacs Academy was conceived and built as part of my mission to make technica
 
 ### Background
 - 🎓 **MSc in Design and Management of Industry 4.0** @ IMT Nord Europe (France)
-- 🔧 **7+ years** in manufacturing, automation, and product development
+- 🔧 **9+ years** in manufacturing, automation, and product development
 - 💡 Delivered **70% efficiency improvements** and **25% cost reductions** through process optimization
 - 🤖 Experience spanning mechanical engineering, IoT systems, and digital transformation
 
